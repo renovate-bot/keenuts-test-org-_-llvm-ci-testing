@@ -1,4 +1,4 @@
-name: Actions Runner Controller Demo
+name: Linux testing
 on:
   push:
 
@@ -8,4 +8,4 @@ jobs:
     container:
       image: ubuntu:22.04
     steps:
-    - run: echo "This job uses runner scale set runners!"
+    - run: echo "This job runs inside a container on k8s"
