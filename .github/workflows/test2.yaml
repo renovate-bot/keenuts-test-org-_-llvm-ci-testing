@@ -1,0 +1,9 @@
+name: Linux testing
+on:
+  push:
+
+jobs:
+  Explore-GitHub-Actions:
+    runs-on: llvm-premerge-windows-runners
+    steps:
+    - run: echo "This job runs on a runner scale set"
