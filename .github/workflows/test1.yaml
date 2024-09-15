@@ -6,5 +6,7 @@ on:
 jobs:
   test-linux:
     runs-on: llvm-premerge-linux-runners
+    container:
+      image: ubuntu:22.04
     steps:
     - run: echo "This job runs inside a container on k8s"
