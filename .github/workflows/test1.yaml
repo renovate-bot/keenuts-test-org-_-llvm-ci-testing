@@ -1,6 +1,5 @@
 name: Linux testing
 on:
-  push:
   workflow_dispatch:
 
 jobs:
@@ -10,3 +9,4 @@ jobs:
       image: ubuntu:22.04
     steps:
     - run: echo "This job runs inside a container on k8s"
+    - run: sleep 60
