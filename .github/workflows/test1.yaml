@@ -13,15 +13,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  test-linux:
-    runs-on: llvm-premerge-linux-runners
-    container:
-      image: ubuntu:22.04
-    steps:
-    - run: echo "This job runs inside a container on k8s"
-    - run: sleep 60
   check_spirv:
-    if: github.repository_owner == 'llvm'
     runs-on: llvm-premerge-linux-runners
     name: Test SPIR-V
     uses: ./.github/workflows/llvm-project-tests.yml
