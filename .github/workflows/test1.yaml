@@ -1,23 +1,16 @@
-name: Linux testing
+name: Testing
 
 permissions:
   contents: read
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - 'main'
 
 jobs:
-  test-linux:
-    runs-on: llvm-premerge-linux-runners
-    container:
-      image: ubuntu:22.04
+  print-stuff:
+    runs-on: ubuntu-latest
     steps:
-      - name: Install dependencies
-        run: apt-get update && apt-get -qq -y install ninja-build cmake clang git
-      - uses: actions/checkout@v4
-        with:
-          submodules: 'true'
-      - name: Configure
-        run: cmake '-Hllvm' '-Bbuild' '-GNinja' '-DCMAKE_BUILD_TYPE=Debug' '-DCMAKE_CXX_COMPILER=clang++' '-DCMAKE_C_COMPILER=clang' "-DLLVM_ENABLE_PROJECTS='clang'" "-DLLVM_TARGETS_TO_BUILD='X86'" '-DLLVM_OPTIMIZED_TABLEGEN=1' '-DLLVM_USE_SPLIT_DWARF=1' '-DCMAKE_EXPORT_COMPILE_COMMANDS=1' '-DCMAKE_INSTALL_PREFIX=build/install' '-DLLVM_ENABLE_EXPENSIVE_CHECKS=OFF' '-DLLVM_PARALLEL_LINK_JOBS=32'
-      - name: Build
-        run: ninja '-C' build
+      run: echo ${{ github.workflow }}-${{ github.event.push.head }}
+

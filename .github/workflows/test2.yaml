@@ -1,9 +1,0 @@
-name: Windows testing
-on:
-  workflow_dispatch:
-
-jobs:
-  test-windows:
-    runs-on: llvm-premerge-windows-runners
-    steps:
-    - run: echo "This job runs on a runner scale set"
