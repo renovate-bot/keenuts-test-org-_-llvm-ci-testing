@@ -12,5 +12,5 @@ jobs:
   print-stuff:
     runs-on: ubuntu-latest
     steps:
-      run: echo ${{ github.workflow }}-${{ github.event.push.head }}
+      - run: echo ${{ github.workflow }}-${{ github.event.push.head }}
 
