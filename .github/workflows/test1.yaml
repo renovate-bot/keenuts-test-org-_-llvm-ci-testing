@@ -10,7 +10,7 @@ on:
 
 jobs:
   print-stuff:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - run: echo ${{ github.workflow }}-${{ github.sha }}
       - run: cat /proc/cpuinfo | grep MHz
