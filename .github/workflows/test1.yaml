@@ -21,4 +21,3 @@ jobs:
           echo "::endgroup"
           echo "::group::group2"
           echo "test3"
-          echo "::endgroup"
